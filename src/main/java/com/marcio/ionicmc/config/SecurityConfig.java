@@ -47,7 +47,8 @@ public class SecurityConfig {
     //Caminhos liberados para teste GET
     private static final String[] PUBLIC_MATCHERS_GET = {
             "/categorias/**",
-            "/produtos/**"
+            "/produtos/**",
+            "/estados/**"
     };
 
     //Caminhos liberados para teste POST
