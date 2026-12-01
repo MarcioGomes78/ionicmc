@@ -23,10 +23,11 @@ public class ResourceExceptionHandler {
     @ExceptionHandler(ObjectNotFoundException.class) // indica que é um método que trata a exceção ObjectNotFoundException
     public ResponseEntity<StandarError> objectNotFoundException(ObjectNotFoundException e, HttpServletRequest request) { // recebe a exceção como parâmetro
         // cria o objeto StandarError
-        StandarError err = new StandarError(
-                HttpStatus.NOT_FOUND.value(), // código HTTP 404
-                e.getMessage(), // mensagem da exceção
-                System.currentTimeMillis());// timestamp atual
+        StandarError err = new StandarError(System.currentTimeMillis(), //
+                HttpStatus.NOT_FOUND.value(), 
+                "Not found", 
+                e.getMessage(), 
+                request.getRequestURI());
         
         // retorna o objeto StandarError com o código HTTP 200
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(err);
@@ -35,11 +36,11 @@ public class ResourceExceptionHandler {
      @ExceptionHandler(DataIntegrityException.class) // indica que é um método que trata a exceção ObjectNotFoundException
     public ResponseEntity<StandarError> dataIntegrityException(DataIntegrityException e, HttpServletRequest request) { // recebe a exceção como parâmetro
         // cria o objeto StandarError
-        StandarError err = new StandarError(
-                HttpStatus.BAD_REQUEST.value(), // código HTTP 400
-                e.getMessage(), // mensagem da exceção
-                System.currentTimeMillis());// timestamp atual
-        
+        StandarError err = new StandarError(System.currentTimeMillis(), //
+                HttpStatus.BAD_REQUEST.value(), 
+                "Data Integraty", 
+                e.getMessage(), 
+                request.getRequestURI());
         // retorna o objeto StandarError com o código HTTP 200
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(err);
     }
@@ -48,25 +49,27 @@ public class ResourceExceptionHandler {
     public ResponseEntity<StandarError> methodArgumentNotValidException(MethodArgumentNotValidException e, HttpServletRequest request) { // recebe a exceção como parâmetro
         // cria o objeto StandarError
         ValidationError err = new ValidationError(
-                HttpStatus.BAD_REQUEST.value(), // código HTTP 400
-                "Erro de validação", // mensagem da exceção
-                System.currentTimeMillis());// timestamp atual
+                System.currentTimeMillis(), //
+                HttpStatus.UNPROCESSABLE_ENTITY.value(), 
+                "Validation Error", 
+                e.getMessage(), 
+                request.getRequestURI());
         //percorre todos os erros de validação
         for(FieldError x: e.getBindingResult().getFieldErrors()) {
             err.addError(x.getField(), x.getDefaultMessage());
         }
         // retorna o objeto StandarError com o código HTTP 200
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(err);
+        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(err); 
     }
 
     @ExceptionHandler(AuthorizationException.class) // indica que é um método que trata a exceção ObjectNotFoundException
     public ResponseEntity<StandarError> authorizationException(AuthorizationException e, HttpServletRequest request) { // recebe a exceção como parâmetro
         // cria o objeto StandarError
-        StandarError err = new StandarError(
-                HttpStatus.FORBIDDEN.value(), // código HTTP 403
-                e.getMessage(), // mensagem da exceção
-                System.currentTimeMillis());// timestamp atual
-        
+        StandarError err = new StandarError(System.currentTimeMillis(), //
+                HttpStatus.FORBIDDEN.value(), 
+                "Access denied", 
+                e.getMessage(), 
+                request.getRequestURI());
         // retorna o objeto StandarError com o código HTTP 200
         return ResponseEntity.status(HttpStatus.FORBIDDEN).body(err);
     }
@@ -74,10 +77,11 @@ public class ResourceExceptionHandler {
     @ExceptionHandler(FileException.class) // indica que é um método que trata a exceção FileException
     public ResponseEntity<StandarError> fileException(FileException e, HttpServletRequest request) { // recebe a exceção como parâmetro
         // cria o objeto StandarError
-        StandarError err = new StandarError(
-                HttpStatus.BAD_REQUEST.value(), // código HTTP 400
-                e.getMessage(), // mensagem da exceção
-                System.currentTimeMillis());// timestamp atual
+        StandarError err = new StandarError(System.currentTimeMillis(), //
+                HttpStatus.BAD_REQUEST.value(), 
+                "File error", 
+                e.getMessage(), 
+                request.getRequestURI());
         
         // retorna o objeto StandarError com o código HTTP 200
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(err);
@@ -87,11 +91,11 @@ public class ResourceExceptionHandler {
     public ResponseEntity<StandarError> amazonServiceException(AmazonServiceException e, HttpServletRequest request) { // recebe a exceção como parâmetro
         HttpStatus code = HttpStatus.valueOf(e.getErrorCode());
 
-        StandarError err = new StandarError(
-                code.value(), // código HTTP 400
-                e.getMessage(), // mensagem da exceção
-                System.currentTimeMillis());// timestamp atual
-        
+        StandarError err = new StandarError(System.currentTimeMillis(), //
+                code.value(), 
+                "Error Amazon Service", 
+                e.getMessage(), 
+                request.getRequestURI());
         // retorna o objeto StandarError com o código HTTP 200
         return ResponseEntity.status(code).body(err);
     }
@@ -99,10 +103,11 @@ public class ResourceExceptionHandler {
      @ExceptionHandler(AmazonClientException.class) // indica que é um método que trata a exceção AmazonS3Exception
     public ResponseEntity<StandarError> amazonClientException(AmazonClientException e, HttpServletRequest request) { // recebe a exceção como parâmetro
         // cria o objeto StandarError
-        StandarError err = new StandarError(
-                HttpStatus.BAD_REQUEST.value(), // código HTTP 400
-                e.getMessage(), // mensagem da exceção
-                System.currentTimeMillis());// timestamp atual
+        StandarError err = new StandarError(System.currentTimeMillis(),
+                HttpStatus.BAD_REQUEST.value(), 
+                "Error amazon Client", 
+                e.getMessage(), 
+                request.getRequestURI());
         
         // retorna o objeto StandarError com o código HTTP 200
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(err);
@@ -111,10 +116,11 @@ public class ResourceExceptionHandler {
     @ExceptionHandler(AmazonS3Exception.class) // indica que é um método que trata a exceção AmazonS3Exception
     public ResponseEntity<StandarError> amazonS3Exception(AmazonS3Exception e, HttpServletRequest request) { // recebe a exceção como parâmetro
         // cria o objeto StandarError
-        StandarError err = new StandarError(
-                HttpStatus.BAD_REQUEST.value(), // código HTTP 400
-                e.getMessage(), // mensagem da exceção
-                System.currentTimeMillis());// timestamp atual
+        StandarError err = new StandarError(System.currentTimeMillis(),
+                HttpStatus.BAD_REQUEST.value(), 
+                "Error AmazonS3", 
+                e.getMessage(), 
+                request.getRequestURI());
         
         // retorna o objeto StandarError com o código HTTP 200
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(err);

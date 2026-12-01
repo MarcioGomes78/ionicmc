@@ -9,8 +9,8 @@ public class ValidationError extends StandarError {
     private List<FieldMessage> errors = new ArrayList<>();
 
     //construtor parametrizado
-    public ValidationError(Integer status, String msg, Long timeStamp) {
-        super(status, msg, timeStamp);
+    public ValidationError(Long timeStamp, Integer status, String error, String message, String path) {
+        super(timeStamp, status, error, message, path);
     }
     
     //getters and setters
