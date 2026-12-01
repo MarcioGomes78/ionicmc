@@ -149,6 +149,21 @@ public class ClienteService {
         return repo.findAll();
     }
 
+    public Cliente findByEmail(String email) {
+
+        UserSS user = UserService.authenticated();
+        if (user == null || !user.hasRole(Perfil.ADMIN)  && !email.equals(user.getUsername())) {
+            throw new AuthorizationException("Acesso negado");
+        }
+
+        Cliente obj = repo.findByEmail(email);
+        if (obj == null) {
+            throw new ObjectNotFoundException("Objeto não encontrado!: " + user.getId() + ", Tipo: " + Cliente.class.getName());
+        }
+
+        return obj;
+    }
+
     // método para buscar categorias por páginação e ordenação
     public Page<Cliente> findPage(Integer page, Integer linePerPage, String orderBy, String direction) {
         // Criação do PageRequest com os parâmetros fornecidos

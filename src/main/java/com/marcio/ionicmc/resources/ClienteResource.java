@@ -36,9 +36,15 @@ public class ClienteResource {
 		// Injeta o serviço e chama o método find
 		Cliente obj = service.find(id);
 		// Retorna o objeto encontrado com o código HTTP 200
-		return ResponseEntity.ok(obj);
+		return ResponseEntity.ok().body(obj);
 	}
 
+	@RequestMapping(value="/email", method=RequestMethod.GET)
+	public ResponseEntity<Cliente> find(@RequestParam(value="value") String email) {
+		Cliente obj = service.findByEmail(email);
+		return ResponseEntity.ok().body(obj);
+	}
+	
 	@RequestMapping(method = RequestMethod.POST)
 	public ResponseEntity<Void> insert(@Valid @RequestBody ClienteNewDTO objDto) {
 		// O corpo da requisição é o objeto Categoria
